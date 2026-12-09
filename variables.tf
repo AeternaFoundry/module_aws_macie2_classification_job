@@ -72,6 +72,9 @@ Optional:
         - daily_schedule (optional)
         - monthly_schedule (optional)
         - weekly_schedule (optional)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -168,6 +171,10 @@ EOT
       daily_schedule   = optional(bool)
       monthly_schedule = optional(number)
       weekly_schedule  = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
     }))
   }))
   # Note: 16 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).

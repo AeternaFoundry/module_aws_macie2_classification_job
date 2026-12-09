@@ -169,5 +169,13 @@ resource "aws_macie2_classification_job" "macie2_classification_jobs" {
       weekly_schedule  = schedule_frequency.value.weekly_schedule
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 
